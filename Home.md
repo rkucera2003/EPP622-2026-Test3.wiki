@@ -23,7 +23,7 @@ eval "$(conda shell.bash hook)"
 conda activate svs
 
 # Run minimap2 on two sequence sets
-for FASTQ in /lustre/isaac24/proj/UTK0505/rkucera/mod$
+for FASTQ in /lustre/isaac24/proj/UTK0505/rkucera/module3/CherBrave3.trimmed.fq.gz
 do
 
   # The */ matches any text ending with a forward sla$
@@ -36,7 +36,7 @@ do
   minimap2 \
   -a -x map-hifi \
   -t 7 \
-  /lustre/isaac24/proj/UTK0505/test3_option1/genome_a$
+  /lustre/isaac24/proj/UTK0505/test3_option1/genome_assembly/AppSpring_1.0.0_Hap1.Chr.fasta \
   $FASTQ \
   | samtools sort -@ 7 -m 6G -O BAM \
   -o $SAMPLE.bam
