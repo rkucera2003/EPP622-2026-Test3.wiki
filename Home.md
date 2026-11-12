@@ -3,7 +3,7 @@ Welcome to the EPP622-2026-Test3 wiki!
 
 ## Step 1: Quality Control (FastQC + MultiQC)
 
-### Commands
+### Map the trimmed reads to the whole genome with minimap2 (in the lab you mapped only to chromosome 9).
 
 ```bash
 #!/bin/bash
