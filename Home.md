@@ -96,8 +96,8 @@ done
 ```
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
 ```
-path to results: `/lustre/isaac24/proj/UTK0505/rkucera/test3/02_cutesv`
-
+path to vcf stats results: `/lustre/isaac24/proj/UTK0505/rkucera/test3/02_cutesv/CherBrave3.vcf.stats.txt`
+path to bam file stats: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap/CherBrave3.stats.txt`
 This gives the total reads, then the total bases, then the average read length for each file.
 
 ### Results
