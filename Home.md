@@ -47,6 +47,9 @@ done
 
 
 ```
+minimap2 data and code: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap`
+
+
 ### make loop for fastqc
 ```bash
 nano fast_qc_loop.txt
