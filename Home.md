@@ -104,7 +104,7 @@ One sample has adapter and polyG issues, one sample has low quality, one sample 
 For each sample, report R1 + R2.
 
 | Length | Del (Chr9) | Del (Whole) | Dup (Chr9) | Dup (Whole) | Ins (Chr9) | Ins (Whole) | Tra (Chr9) | Tra (Whole) | UNK (Chr9) | UNK (Whole) |
-| --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0-50 bp | 3892 |14986 | 0 | 0 | 3 | 0 | 3836 | 12933 | 0 | 2828 | 0 | 0 |
 | 50-100 bp | 160930 + 160930 | 24139500 | low coverage |
 | 100-1000 bp | 804650 + 804650 | 120697500 | adapter/polyG |
