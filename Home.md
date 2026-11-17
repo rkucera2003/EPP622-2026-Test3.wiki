@@ -103,9 +103,10 @@ path to bam file stats: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap/C
 One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
 For each sample, report R1 + R2.
 
-| Sample | Total reads | Total bases | Quality issues? |
+| Length | Del (Chr9) | Del (Whole) | Dup (Chr9) | Dup (Whole) | Ins (Chr9) | Ins (Whole) | Tra (Chr9) | Tra (Whole) | UNK (Chr9) | UNK (Whole) |
 | --- | --- | --- | --- |
-| A | 804650 + 804650 | 120697500 | No issues |
-| B | 160930 + 160930 | 24139500 | low coverage |
-| C | 804650 + 804650 | 120697500 | adapter/polyG |
-| D | 804650 + 804650 | 120697500 | low quality |
+| 0-50 bp | 3892 |14986 | 0 | 0 | 3 | 0 | 3836 | 12933 | 0 | 2828 | 0 | 0 |
+| 50-100 bp | 160930 + 160930 | 24139500 | low coverage |
+| 100-1000 bp | 804650 + 804650 | 120697500 | adapter/polyG |
+| 1000-10000 bp | 804650 + 804650 | 120697500 | low quality |
+| 10000+ bp |
