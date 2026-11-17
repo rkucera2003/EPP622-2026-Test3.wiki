@@ -97,11 +97,7 @@ path to vcf stats results: `/lustre/isaac24/proj/UTK0505/rkucera/test3/02_cutesv
 
 path to bam file stats: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap/CherBrave3.stats.txt`
 
-### Results
-
-
-One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
-For each sample, report R1 + R2.
+## Chromosome 9 results from lab vs. Whole-genome
 
 | Length | Del (Chr9) | Del (Whole) | Dup (Chr9) | Dup (Whole) | Ins (Chr9) | Ins (Whole) | Tra (Chr9) | Tra (Whole) | UNK (Chr9) | UNK (Whole) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
