@@ -50,7 +50,7 @@ done
 minimap2 data and code: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap`
 
 
-### Long Read SV calling
+### Call structural variants on that BAM with cuteSV.
 ```bash
 #!/bin/bash
 #SBATCH --job-name cutesv
@@ -90,9 +90,6 @@ do
   --threads 8
 
 done
-
-
-
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
