@@ -50,19 +50,49 @@ done
 minimap2 data and code: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap`
 
 
-### make loop for fastqc
+### Long Read SV calling
 ```bash
-nano fast_qc_loop.txt
-# loop is below:
-for file in ../../reads/*fastq.gz
+#!/bin/bash
+#SBATCH --job-name cutesv
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=12:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=rkucera@utk.edu
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate svs
+
+# Run cutesv on two sequence sets
+for BAM in /lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap/*bam
 do
-        fastqc -t 8 -o . "$file"
+ # The */ matches any text ending with a forward slash.
+  SAMPLE="${BAM##*/}"
+  # second, remove .bam from the file name
+  SAMPLE="${SAMPLE%.bam}"
+
+  # We need a working directory, separate for each sample, for cutesv
+  mkdir -p ${SAMPLE}_workdir
+
+  cuteSV \
+  $BAM \
+  /lustre/isaac24/proj/UTK0505/test3_option1/genome_assembly/AppSpring_1.0.0_Hap1.Chr.fasta \
+  $SAMPLE.vcf \
+  ${SAMPLE}_workdir \
+  --max_cluster_bias_INS 1000 \
+  --diff_ratio_merging_INS 0.9 \
+  --max_cluster_bias_DEL 1000 \
+  --diff_ratio_merging_DEL 0.5 \
+  --genotype \
+  --threads 8
+
 done
-```
-## MultiQC
-```bash
-multiqc .
-# this runs multiqc on all our fastqc and outputs in current directory: /lustre/isaac24/proj/UTK0505/rkucera/test2/analyses/fastqc
+
+
+
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
