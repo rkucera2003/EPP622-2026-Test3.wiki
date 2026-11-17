@@ -92,14 +92,11 @@ do
 done
 ```
 
-MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
-
+### Stats with SURVIVOR
 ```
-for f in *.fastq.gz; do
-  echo -ne "$f\t"
-  zcat "$f" | awk 'NR%4==2{r++; b+=length($0)} END{printf "%d\t%d\t%.1f\n", r, b, b/r}'
-done | column -t
+SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
 ```
+path to results: '/lustre/isaac24/proj/UTK0505/rkucera/test3/02_cutesv'
 
 This gives the total reads, then the total bases, then the average read length for each file.
 
